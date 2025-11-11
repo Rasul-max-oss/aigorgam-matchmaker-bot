@@ -9,7 +9,7 @@ from sqlalchemy.orm import sessionmaker
 from dotenv import load_dotenv
 from models import Base, User
 
-# Загрузка переменных окружения
+# Загрузка переменных окружения (опционально, если файл .env существует)
 load_dotenv()
 
 # Настройки БД
@@ -38,9 +38,16 @@ async def main():
     os.makedirs("photos", exist_ok=True)
     await init_db()
 
+    # Получаем токен из переменных окружения или из .env файла
     bot_token = os.getenv("BOT_TOKEN")
     if not bot_token:
-        raise ValueError("BOT_TOKEN environment variable is not set")
+        raise ValueError(
+            "BOT_TOKEN не установлен!\n"
+            "Установите токен одним из способов:\n"
+            "1. Создайте файл .env с содержимым: BOT_TOKEN=your_token_here\n"
+            "2. Или установите переменную окружения: set BOT_TOKEN=your_token_here (Windows)\n"
+            "3. Или экспортируйте переменную: export BOT_TOKEN=your_token_here (Linux/Mac)"
+        )
     
     bot = Bot(
         token=bot_token,

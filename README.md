@@ -29,17 +29,27 @@ cd aiogramTelegramBot
 pip install -r requirements.txt
 ```
 
-3. Создайте файл `.env` на основе `.env.example`:
-```bash
-cp .env.example .env
-```
+3. Настройте токен бота (один из способов):
 
-4. Заполните `BOT_TOKEN` в файле `.env`:
-```
-BOT_TOKEN=your_telegram_bot_token_here
-```
+   **Способ 1: Создайте файл `.env`** (рекомендуется):
+   ```bash
+   cp .env.example .env
+   # Отредактируйте .env и укажите ваш токен
+   ```
 
-5. Запустите бота:
+   **Способ 2: Установите переменную окружения:**
+   ```bash
+   # Windows (PowerShell)
+   $env:BOT_TOKEN="your_telegram_bot_token_here"
+   
+   # Windows (CMD)
+   set BOT_TOKEN=your_telegram_bot_token_here
+   
+   # Linux/Mac
+   export BOT_TOKEN=your_telegram_bot_token_here
+   ```
+
+4. Запустите бота:
 ```bash
 python main.py
 ```
